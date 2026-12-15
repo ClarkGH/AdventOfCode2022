@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.DS_Store
+# Puzzle inputs and examples: Advent of Code asks people not to redistribute them.
+*.txt
