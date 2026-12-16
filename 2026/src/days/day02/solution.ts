@@ -102,6 +102,54 @@ export const part1 = (input: string): Answer => {
 //   return total;
 // };
 
+/**
+ * Part 2 has a sequence it will always follow to find the greatest distance
+ * 
+ * Priority list:
+ * r -- r, v, b, g, y, o
+ * o -- o, r, v, b, g, y
+ * y -- y, o, r, v, b, g
+ * g -- g, y, o, r, v, b
+ * b -- b, g, y, o, r, v
+ * v -- v, b, g, y, o, r 
+ * 
+ * We never revisit
+ * 
+ * So in the case of roygbvroygbv
+ * 
+ * rrvvbbggyyoo
+ * 
+ * In the case of rorororororbvrgv
+ * 
+ * rrrrrrrvvbgooooo
+ * 
+ * Then we can run the first problem's input through
+ */
+
 export const part2 = (input: string): Answer => {
-  return undefined;
+  if (!input) return;
+
+  const steps = ['r', ...input.split('')] as Color[];
+  const priortyOrder: Color[] = ['r', 'v', 'b', 'g', 'y', 'o'];
+  const sortedColors: Color[] = [];
+
+  //O(n) * O(6) sort
+  for (const color of priortyOrder) {
+    for (const step of steps) {
+      if (step === color) sortedColors.push(step);
+    }
+  }
+    
+  let total = 0;
+
+  for (let i = 0; i < sortedColors.length; i++) {
+    const from = sortedColors[i];
+    const to = sortedColors[i + 1];
+
+    if (!from || !to) break;
+
+    total += charDistanceMap[from][to];
+  }
+
+  return total;
 };
