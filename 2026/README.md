@@ -24,3 +24,16 @@ Needs Node 24 or newer and pnpm. Node runs the TypeScript files directly, so the
 | `example.txt` | The example from the puzzle page |
 
 The `.txt` files stay out of git because Advent of Code asks people not to share inputs or puzzle text. After cloning, add your own.
+
+## Where the input comes from
+
+You don't import or read the text file yourself. `pnpm day 1` reads `input.txt` and passes it to `part1` and `part2` as one long string. `pnpm test` does the same with `example.txt`.
+
+```ts
+export const part1 = (input: string): Answer => {
+  const lines = input.split('\n'); // one string per line
+  // solve it here, then return the answer
+};
+```
+
+For one number per line, add `.map(Number)` after the split. Line breaks at the end of the file are already removed.
