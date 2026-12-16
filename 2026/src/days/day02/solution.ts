@@ -56,8 +56,10 @@ const charDistanceMap: Record<Color, Record<Color, number>> = {
 };
 
 export const part1 = (input: string): Answer => {
-  if (!input || input.length < 2) return;
+  if (!input) return;
 
+  // There's always an r starting point not included in the input
+  // I missed that
   const steps = ['r', ...input.split('')] as Color[];
 
   let total = 0;
@@ -73,6 +75,32 @@ export const part1 = (input: string): Answer => {
 
   return total;
 };
+
+// Alternative: math instead of a table. O(n) time, O(1) space.
+//
+// A color's position in COLORS is its place in the pattern (r = 0 ... v = 5),
+// so the distance is how far apart two positions are, going forward only.
+//
+//   r to b: 4 - 0 = 4
+//   b to o: 1 - 4 = -3, which is backward. Add 6 to go around: 3
+//
+// + 6 stops the result going negative, and % 6 removes the extra lap when it wasn't needed.
+// || 6 handles the same color twice: that gives 0, but the next one is a full lap away.
+//
+// const COLORS = 'roygbv';
+//
+// export const part1 = (input: string): Answer => {
+//   let current = 0; // the robot starts on red
+//   let total = 0;
+//
+//   for (const step of input) {
+//     const next = COLORS.indexOf(step);
+//     total += (next - current + 6) % 6 || 6;
+//     current = next;
+//   }
+//
+//   return total;
+// };
 
 export const part2 = (input: string): Answer => {
   return undefined;
