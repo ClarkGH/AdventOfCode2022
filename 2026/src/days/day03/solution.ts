@@ -53,6 +53,43 @@ export const part1 = (input: string): Answer => {
   return total;
 };
 
+/**
+ * Prime Solution: Try every size and check for trees, only look at trees found
+ * 
+ * This is still o(n^3), but we look up to 10 times less checks.
+ * I did not come up with solution, nor any solution commented out. These notes are for me to review and improve.
+ * 
+ * 1. Move across row and keep a list of found trees
+ * 2. Each tree found is a top-right corner, each earlier tree in that row is a possible top-left
+ * 3. The gap between them is the square's size.
+ * 4. Look the size-space below both trees, if both under-cells are trees, we count.
+ */
+
+// export const part1 = (input: string): Answer => {
+//   const rows = input.split('\n');
+//   let total = 0;
+
+//   rows.forEach((row, i) => {
+//     const trees: number[] = [];
+
+//     row.split('').forEach((cell, j) => {
+//       if (cell !== '#') return;
+
+//       for (const left of trees) {
+//         const size = j - left;
+
+//         if (rows[i + size]?.[left] === '#' && rows[i + size]?.[j] === '#') {
+//           total++;
+//         }
+//       }
+
+//       trees.push(j);
+//     });
+//   });
+
+//   return total;
+// };
+
 export const part2 = (input: string): Answer => {
   return undefined;
 };
