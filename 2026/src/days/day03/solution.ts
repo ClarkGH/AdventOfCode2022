@@ -13,6 +13,7 @@ export const part1 = (input: string): Answer => {
   // womp
   if (rowLength !== columLength ) return;
 
+  let total = 0;
   /**
    * Brute Force solution:
    * 
@@ -25,18 +26,31 @@ export const part1 = (input: string): Answer => {
    * 
    * Corrected Brute force Solution
    * 
-   * 1. This is O(n^2) best case with no #'s, O(n^3) worst because of next steps.
+   * 1. This is O(n^2) best case with no #'s, O(n^3) worst case with all #'s.
    * 2. Iterate all cells.
    *  a. For each cell that's a #, treat it as a top-left corner.
    * 3. Try each size that still fits in the grid.
    *  a. Iterate all the way to the right and look for another #.
-   *  b. For each #, check underneath the equal amount of distance.
-   *  c. If there's a #, check below the same amount under both TOP corners.
+   *  b. For each #, check underneath the equal amount of distance. If there's a #, check below the same amount under both TOP corners.
    * 4. If the other three corners are #s, add 1.
    * 5. Return total.
    */
 
-  return undefined;
+  rows.forEach((row, i) => {
+    row.split('').forEach((column, j) => {
+      if (column === '#') {
+        // k is the space away from the cell, both right and down and the combination thereof
+        for (let k = 1; i + k < rows.length && j + k < rows.length; k++) {
+          // Check against remaining space
+          if (rows[i]?.[j + k] === '#' && rows[i + k]?.[j] === '#' && rows[i + k]?.[j + k] === '#' ) {
+            total++;
+          }
+        }
+      }
+    })
+  });
+
+  return total;
 };
 
 export const part2 = (input: string): Answer => {
