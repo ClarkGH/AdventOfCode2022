@@ -54,7 +54,7 @@ export const part1 = (input: string): Answer => {
 };
 
 /**
- * Prime Solution: Try every size and check for trees, only look at trees found
+ * Prime Solution: Don't try every size and check for trees, only pair trees already found in the row
  * 
  * This is still o(n^3), but we look up to 10 times less checks.
  * I did not come up with solution, nor any solution commented out. These notes are for me to review and improve.
