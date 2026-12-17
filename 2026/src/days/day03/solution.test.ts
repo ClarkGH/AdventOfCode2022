@@ -6,10 +6,10 @@ import { part1, part2 } from './solution.ts';
 
 // Fill these in from the puzzle page. A test is skipped until its answer is set.
 const examples: { file: string; expected1: Answer; expected2: Answer }[] = [
-  { file: 'example1.txt', expected1: undefined, expected2: undefined },
-  { file: 'example2.txt', expected1: undefined, expected2: undefined },
-  { file: 'example3.txt', expected1: undefined, expected2: undefined },
-  { file: 'example4.txt', expected1: undefined, expected2: undefined },
+  { file: 'example1.txt', expected1: 30, expected2: undefined },
+  { file: 'example2.txt', expected1: 5, expected2: undefined },
+  { file: 'example3.txt', expected1: 2, expected2: undefined },
+  { file: 'example4.txt', expected1: 2, expected2: undefined },
 ];
 
 for (const { file, expected1, expected2 } of examples) {

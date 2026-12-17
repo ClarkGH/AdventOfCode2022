@@ -1,6 +1,41 @@
 import type { Answer } from '../../lib/day.ts';
 
 export const part1 = (input: string): Answer => {
+  const rows = input.split('\n');
+  const rowLength = rows.length;
+  const columLength = rows[0]?.length;
+
+  // There must be an equivalent amount of rows and columns or the grid is not a square
+  // Not really needed, but I did it
+  // My friend hates it when people write a bunch of single line comments and would reject them at interviews because of it, LMAO!
+  // Look, another one!
+  // Womp
+  // womp
+  if (rowLength !== columLength ) return;
+
+  /**
+   * Brute Force solution:
+   * 
+   * 1. Iterate through each row, each column, save row/column indices WITH #'s in a map.
+   *   a. O(n^2), I could say O(n*m), but since we're always a square, I square. Understand?
+   * 2. From here we can iterate through each in the map that only has #'s (worst case O(n^3)) if every square has a #.
+   *   a. (look right, are there more #'s? Might be a match!, look down equal amounts below left and right, if there are #'s).
+   *   b. I can store all square coordinates in sets to prevent duplicates. I'm lazy and don't want to build out a duplicate check.
+   * 3. return the length of the set, that's the answer.
+   * 
+   * Corrected Brute force Solution
+   * 
+   * 1. This is O(n^2) best case with no #'s, O(n^3) worst because of next steps.
+   * 2. Iterate all cells.
+   *  a. For each cell that's a #, treat it as a top-left corner.
+   * 3. Try each size that still fits in the grid.
+   *  a. Iterate all the way to the right and look for another #.
+   *  b. For each #, check underneath the equal amount of distance.
+   *  c. If there's a #, check below the same amount under both TOP corners.
+   * 4. If the other three corners are #s, add 1.
+   * 5. Return total.
+   */
+
   return undefined;
 };
 
