@@ -90,6 +90,46 @@ export const part1 = (input: string): Answer => {
 //   return total;
 // };
 
+/**
+ * Figuring out how rotation works:
+ * 
+ * 1. There are 4 directions the top right position of any square can shift to dependent on there being space to shit/rotate
+ * 2. If the top left shifts right, the top right will shift down the same amount.
+ *  a. The bottom left shifts up, the bottom right shifts left, same amount.
+ * 3. If the top left shifts left, the top right will shift up, same amount.
+ *  a. The bottom left shifts down, the bottom left shifts right, same same.
+ * 4. If the top left shifts down, the top right will shift left, same same.
+ *  a. the bottom left shifts right, bottom right shifts down
+ * 5. If the top left shifts up, the top right shifts right same.
+ *  a. The bottom left shifts left, the bottom right shifts down
+ * 
+ * Ex. 1
+ * 
+ * Rotate this into a square
+ * 
+ * col:      0 1 2 3 4
+ * row 0:    . # . . .
+ * row 1:    . . . . #
+ * row 2:    . . . . .
+ * row 3:    # . . . .
+ * row 4:    . . . # .
+ * 
+ * 1. Grab 2 trees. Say we have a as (0,1) and B as (1,4)
+ * 2. Find the size of the step it takes to make a square
+ * 3. Find the difference (B - A). (1,4) - (0,1) = (1,3), that's our step
+ * 4. The step holds the length and tilt (1,3)
+ * 5. Shift the step to 90 degrees right. (1,3) becomes (3,-1)
+ * 6. Shift by the turned step to get the rotated C, tree position (similar to how we checked for squares). (4, 3)
+ *  a. C row = B row + 3 = 1 + 3 = 4
+ *  b. C col = B col − 1 = 4 − 1 = 3
+ *  c. C = (4, 3)
+ * 7. Shift by the turned step for D. (3, 0)
+ *  a. D row = A row + 3 = 0 + 3 = 3
+ *  b. A col − 1 = 1 − 1 = 0
+ *  c. D = (3, 0)
+ * 8. From here we can check for square
+ */
+
 export const part2 = (input: string): Answer => {
   return undefined;
 };
