@@ -131,5 +131,31 @@ export const part1 = (input: string): Answer => {
  */
 
 export const part2 = (input: string): Answer => {
-  return undefined;
+  const rows = input.split('\n');
+  const rowLength = rows.length;
+  const columLength = rows[0]?.length;
+
+  if (rowLength !== columLength ) return;
+
+  let total = 0;
+
+  // Most of the advent of code challenges seem to re-use the same code to a degree so far, I bet the pattern holds.
+  // we're going to check each square here
+  rows.forEach((row, i) => {
+    row.split('').forEach((column, j) => {
+      // assume top left of square
+      if (column === '#') {
+        // check each following cell for trees
+        for () {
+          // Get rotation amount
+          // Check if size changes in rotation are a square, add to total if they are.
+          if () {
+            total++;
+          }
+        }
+      }
+    })
+  });
+
+  return total;
 };
