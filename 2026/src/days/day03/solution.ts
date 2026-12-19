@@ -1,9 +1,9 @@
 import type { Answer } from '../../lib/day.ts';
 
 export const part1 = (input: string): Answer => {
-  const rows = input.split('\n');
-  const rowLength = rows.length;
-  const columLength = rows[0]?.length;
+  const rows: Array<string> = input.split('\n');
+  const rowLength: Number = rows.length;
+  const columLength: Number | undefined = rows[0]?.length;
 
   // There must be an equivalent amount of rows and columns or the grid is not a square
   // Not really needed, but I did it
@@ -36,7 +36,7 @@ export const part1 = (input: string): Answer => {
    * 5. Return total.
    */
 
-  rows.forEach((row, i) => {
+  rows.forEach((row: string, i: number) => {
     row.split('').forEach((column, j) => {
       if (column === '#') {
         // k is the space away from the cell, both right and down and the combination thereof
@@ -119,43 +119,85 @@ export const part1 = (input: string): Answer => {
  * 3. Find the difference (B - A). (1,4) - (0,1) = (1,3), that's our step
  * 4. The step holds the length and tilt (1,3)
  * 5. Shift the step to 90 degrees right. (1,3) becomes (3,-1)
- * 6. Shift by the turned step to get the rotated C, tree position (similar to how we checked for squares). (4, 3)
+ * 6. Shift by the turned step to get the rotated C, tree position (similar to how we checked for squares)
  *  a. C row = B row + 3 = 1 + 3 = 4
- *  b. C col = B col − 1 = 4 − 1 = 3
+ *  b. C col = B col + −1 = 4 + −1 = 3
  *  c. C = (4, 3)
- * 7. Shift by the turned step for D. (3, 0)
+ * 7. Shift by the turned step for D
  *  a. D row = A row + 3 = 0 + 3 = 3
- *  b. A col − 1 = 1 − 1 = 0
+ *  b. A col + −1 = 1 + −1 = 0
  *  c. D = (3, 0)
  * 8. From here we can check for square
  */
 
 export const part2 = (input: string): Answer => {
-  const rows = input.split('\n');
+  const rows: Array<string> = input.split('\n');
   const rowLength = rows.length;
   const columLength = rows[0]?.length;
 
   if (rowLength !== columLength ) return;
 
+  const treeLocations: Array<[number, number]> = [];
+  const treeLocationLookup: Set<string> = new Set;
+
   let total = 0;
 
-  // Most of the advent of code challenges seem to re-use the same code to a degree so far, I bet the pattern holds.
-  // we're going to check each square here
   rows.forEach((row, i) => {
     row.split('').forEach((column, j) => {
-      // assume top left of square
+      if (i >= row.length) return;
+
       if (column === '#') {
-        // check each following cell for trees
-        for () {
-          // Get rotation amount
-          // Check if size changes in rotation are a square, add to total if they are.
-          if () {
-            total++;
-          }
-        }
+          treeLocations.push([i, j]);
+          treeLocationLookup.add(`${i},${j}`);
       }
-    })
+    });
+
   });
 
-  return total;
+  treeLocations.forEach((tree, i) => {
+    treeLocations.forEach((otherTree, j) => {
+      if (j <= i) return;
+ 
+      const step: [number, number] = [otherTree[0] - tree[0], otherTree[1] - tree[1]];
+      const rotatedStep: [number, number] = [step[1], -step[0]]
+      const anotherTree   = `${tree[0] + rotatedStep[0]},${tree[1] + rotatedStep[1]}`;
+      const yetAnothaTree = `${otherTree[0] + rotatedStep[0]},${otherTree[1] + rotatedStep[1]}`
+
+      if (treeLocationLookup.has(anotherTree) && treeLocationLookup.has(yetAnothaTree)) {
+        total++;
+      }
+
+    });
+  });
+
+  return total / 2;
 };
+
+// Faster Solution. NOT MINE!
+
+// export const part2 = (input: string): Answer => {
+//   const grid = input.split('\n');
+//   const trees: Array<[number, number]> = [];
+
+//   grid.forEach((row, r) => {
+//     for (let c = 0; c < row.length; c++) {
+//       if (row[c] === '#') trees.push([r, c]);
+//     }
+//   });
+
+//   const isTree = (r: number, c: number): boolean => grid[r]?.[c] === '#';
+
+//   let found = 0;
+//   for (let i = 0; i < trees.length; i++) {
+//     const [r1, c1] = trees[i]!;
+//     for (let j = i + 1; j < trees.length; j++) {
+//       const [r2, c2] = trees[j]!;
+//       const dr = r2 - r1;
+//       const dc = c2 - c1;
+//       if (isTree(r1 - dc, c1 + dr) && isTree(r2 - dc, c2 + dr)) found++;
+//     }
+//   }
+
+//   // each square is found twice: by two parallel sides that point the same way
+//   return found / 2;
+// };
