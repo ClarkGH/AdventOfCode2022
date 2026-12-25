@@ -3,3 +3,5 @@ node_modules/
 .DS_Store
 # Puzzle inputs and examples: Advent of Code asks people not to redistribute them.
 *.txt
+# Practice page: has puzzle examples, which Advent of Code asks people not to share.
+docs/prototypes/

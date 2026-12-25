@@ -15,7 +15,7 @@ import type { Answer } from '../../lib/day.ts';
 
 // for each barcode:
 //   if there are NO colors, and only ?'s, we return 1 for the barcode's answer
-//   create a lookup set from the string, the size (-1 if there are '?'s) will be the starting index
+//   create a lookup set from the string, the size (skip '?'s) will be the starting index
 //   create a list of characters to check against
 //   line the chunks up vertically to the barcode cells so they form columns
 //   SKIP any comparison when either character value is ?. 
